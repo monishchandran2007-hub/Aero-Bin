@@ -1,4 +1,4 @@
-# Smart Waste Management System
+#Aero Bin
 
 A modern web application for monitoring IoT-enabled dustbins on campus. This system provides real-time monitoring of waste levels, sends alerts when bins are full, and provides analytics to optimize collection routes and reduce food waste.
 
