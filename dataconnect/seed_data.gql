@@ -1,0 +1,8 @@
+mutation SeedData @auth(level: USER) {
+  user_upsertMany(data: [{ displayName: "bobuser", email: "bob@example.com" }, { displayName: "aliceuser", email: "alice@example.com" }])
+  item_insertMany(data: [{ name: "item1", description: "item1 description" }, { name: "item2", description: "item2 description" }])
+  collection_insertMany(data: [{ name: "collection1", description: "collection1 description" }, { name: "collection2", description: "collection2 description" }])
+  collectionItem_insertMany(data: [{ createdAt: "2024-01-01T00:00:00Z" }, { createdAt: "2024-01-02T00:00:00Z" }])
+  image_insertMany(data: [{ imageUrl: "http://example.com/image1.jpg", caption: "image1 caption", uploadedAt: "2024-01-01T00:00:00Z" }, { imageUrl: "http://example.com/image2.jpg", caption: "image2 caption", uploadedAt: "2024-01-02T00:00:00Z" }])
+  customField_insertMany(data: [{ fieldName: "field1", fieldType: "string", fieldValue: "value1" }, { fieldName: "field2", fieldType: "number", fieldValue: "123" }])
+}

@@ -1,0 +1,24 @@
+mutation CreateNewItem @auth(level: USER) {
+  item_insert(data: {userId_expr: "auth.uid", name: "New Item", description: "A new item created by the user"})
+}
+
+query GetMyItems @auth(level: USER) {
+  items(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    name
+    description
+    createdAt
+  }
+}
+
+mutation AddItemToCollection($collectionId: UUID!, $itemId: UUID!) @auth(level: USER) {
+  collectionItem_insert(data: {collectionId: $collectionId, itemId: $itemId})
+}
+
+query ListCollections @auth(level: USER) {
+  collections(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    name
+    description
+  }
+}

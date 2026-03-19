@@ -1,0 +1,41 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+}
+
+type Item @table {
+  user: User
+  name: String!
+  createdAt: Timestamp!
+  description: String
+}
+
+type Collection @table {
+  user: User
+  name: String!
+  createdAt: Timestamp!
+  description: String
+}
+
+type CollectionItem @table(key: ["item", "collection"]) {
+  item: Item!
+  collection: Collection!
+  createdAt: Timestamp!
+}
+
+type CustomField @table {
+  item: Item
+  fieldName: String!
+  fieldType: String!
+  fieldValue: String!
+  unit: String
+}
+
+type Image @table {
+  item: Item
+  imageUrl: String!
+  uploadedAt: Timestamp!
+  caption: String
+}
